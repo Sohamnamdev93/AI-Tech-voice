@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AI-tech Voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="dashboard-body">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="9" width="3" height="6" rx="1.5" fill="currentColor"/>
+              <rect x="8.5" y="5" width="3" height="14" rx="1.5" fill="currentColor"/>
+              <rect x="14" y="2" width="3" height="20" rx="1.5" fill="currentColor"/>
+              <rect x="19.5" y="7" width="3" height="10" rx="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">AI-tech <span class="gradient-text">Voice</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-section="overview">Overview</button>
+        <button type="button" class="sidebar-link" data-section="generator">Voice Generator</button>
+        <button type="button" class="sidebar-link" data-section="history">Voice History</button>
+        <button type="button" class="sidebar-link" data-section="plans">Subscription / Plans</button>
+        <button type="button" class="sidebar-link" data-section="settings">Account Settings</button>
+        <button type="button" class="sidebar-link" data-section="support">Help &amp; Support</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-full">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="sidebarToggle" aria-label="Open sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h2 id="dashPageTitle">Overview</h2>
+        </div>
+
+        <div class="dash-topbar-right">
+          <span id="accessBadge" class="status-badge status-locked">Access Locked</span>
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <div id="configWarning" class="alert alert-warning" hidden>
+          Supabase credentials are not configured in <code>js/supabase.js</code>. Showing local preview shell until connected.
+        </div>
+
+        <!-- Overview -->
+        <section class="dash-section active" id="section-overview">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <p class="stat-label">User Name</p>
+              <p class="stat-value" id="statName">—</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Email</p>
+              <p class="stat-value" style="font-size: 1rem; word-break: break-all;" id="statEmail">—</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Account Status</p>
+              <p class="stat-value" id="statAccountStatus">Active</p>
+            </div>
+            <div class="stat-card">
+              <p class="stat-label">Access Status</p>
+              <p class="stat-value" id="statAccessStatus">Pending Approval</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Recent Generation Activity</h3>
+            <p id="recentActivityText">No voice generations yet. Complete your ₹199 UPI verification to unlock the AI Voice Generator.</p>
+            <button type="button" class="btn btn-primary" data-jump="plans">View ₹199 Access Plan</button>
+          </div>
+        </section>
+
+        <!-- Voice Generator -->
+        <section class="dash-section" id="section-generator">
+          <div class="panel">
+            <h3>AI Voice Generator</h3>
+            <div id="generatorLockBox" class="lock-box">
+              <h4>Access Required</h4>
+              <p>Voice generation stays disabled until your ₹199 payment is manually verified and approved by an admin.</p>
+              <button type="button" class="btn btn-primary" data-jump="plans">Activate Access (₹199)</button>
+            </div>
+            <div id="generatorWorkspace" hidden>
+              <p>Your account is approved! Real TTS Edge Function integration will be connected in Phase 5.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Voice History -->
+        <section class="dash-section" id="section-history">
+          <div class="panel">
+            <h3>Voice History</h3>
+            <p>Default plan stores your last 5 generations. Upgrade for ₹100/year for unlimited history storage.</p>
+            <div id="historyList">
+              <p style="font-size: 0.92rem;">No history records found yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subscription / Plans -->
+        <section class="dash-section" id="section-plans">
+          <div class="panel">
+            <h3>Subscription &amp; Access Plans</h3>
+            <p>Main access is a <strong>₹199 one-time payment</strong> via UPI QR, verified manually by the admin. Optional <strong>₹100/year Unlimited History</strong> add-on is separate.</p>
+            <p style="font-size: 0.9rem;">Phase 4 will wire the live admin-configured UPI QR code, UTR input, and private screenshot upload form here.</p>
+          </div>
+        </section>
+
+        <!-- Account Settings -->
+        <section class="dash-section" id="section-settings">
+          <div class="panel">
+            <h3>Account Settings</h3>
+            <form id="profileForm" class="auth-form" style="max-width: 460px;">
+              <div class="form-group">
+                <label for="profileName" class="field-label">Display Name</label>
+                <input type="text" id="profileName" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="profileEmail" class="field-label">Email Address</label>
+                <input type="email" id="profileEmail" class="form-input" disabled />
+              </div>
+              <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Help & Support -->
+        <section class="dash-section" id="section-support">
+          <div class="panel">
+            <h3>Help &amp; Support</h3>
+            <p>If your UPI payment has been pending for more than 24 hours, double-check your Transaction ID (UTR) and screenshot clarity. Support contact details can be updated by the admin.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
